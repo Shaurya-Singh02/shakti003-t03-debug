@@ -45,6 +45,26 @@ The Pico sends register requests over single-wire I/O (SWIO). The FPGA physical 
 
 The transport follows the PicoRVD framing and timing reference. The T03 host sequences target the SHAKTI debug module and system memory map. The [protocol specification](docs/debug/protocol.md) defines bit encoding, timing, request and response fields, DMI registers, and operation sequences.
 
+## SoC integration
+
+The T03 top-level module is `shakti003_debug`. The sprint address map assigns
+the debug module this SoC address range:
+
+| Item | Value |
+| --- | --- |
+| Base address | `0x0000_0010` |
+| End address | `0x0000_001F` |
+| Size | 16 bytes |
+| Owner | T03 |
+
+The address range is a SoC address-map allocation. It is separate from the
+single-wire physical connection.
+
+T03 adds the single-wire pin and DMI port to the core. This is a core debug
+integration; it does not use the standard AXI4-Lite peripheral port list
+specified for T02 and T04–T08.
+
+
 ## Debug operations
 
 | Operation | Purpose |
