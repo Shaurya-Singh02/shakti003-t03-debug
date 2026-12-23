@@ -139,4 +139,4 @@ Simulation results end with `PASS` or `FAIL`, and failed runs return a nonzero e
 | [Protocol specification](docs/debug/protocol.md) | Frame format, timing, DMI registers, host transactions, and test plan |
 | [FPGA wiring and signal capture](docs/debug/wiring.md) | Board connections, logic analyzer, and UART console |
 | [RTL interface contract](docs/debug/RTL_INTERFACE_SPEC.md) | Module boundaries and integration conventions |
-| [Team workflow](docs/debug/TEAM_WORKFLOW.md) | Repository ownership, review, and verification evidence |
+
